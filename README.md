@@ -5,10 +5,12 @@
 # whister search
 Whister search is a free and open source search engine based on brave search 
 
+</div>
+
 > [!NOTE]
 > Whister search is in beta and may be unstable 
 
-</div>
+
 
 # Our website
 
