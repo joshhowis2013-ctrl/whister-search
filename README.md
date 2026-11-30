@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="262" height="242" alt="Whister Search Logo" src="YOUR_LOGO_URL">
+<img width="262" height="242" alt="Whister Search Logo" src="https://whisterbeta.whisterbrowser.com/whister-logo.png">
 
 # Whister Search
 
