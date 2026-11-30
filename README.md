@@ -1,22 +1,22 @@
 <div align="center">
 
-<img width="262" height="242" alt="image" src="https://github.com/user-attachments/assets/30bf4901-7a0f-4225-a81d-819f0b98af58" />
+<img width="262" height="242" alt="Whister Search Logo" src="YOUR_LOGO_URL">
 
-# whister search
-Whister search is a free and open source search engine based on brave search 
+# Whister Search
+
+Search without being watched.
+
+Whister Search is a free and open-source search engine powered by Brave Search.
 
 </div>
 
 > [!NOTE]
-> Whister search is in beta and may be unstable 
+> Whister Search is currently in beta. Features may change and instability may occur.
 
+## Website
 
+[Visit Whister Search](https://search.whisterbrowser.com)
 
-# Our website
+## Screenshot
 
-https://search.whisterbrowser.com
-
-
-
-<img src="logo_chromium_color.png">
-
+<img src="logo_chromium_color.png" alt="Whister Search">
