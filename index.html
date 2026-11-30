@@ -6,6 +6,11 @@
 <title>Whister Search</title>
 
 <link rel="stylesheet" href="styles.css">
+<script
+src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+async
+defer>
+</script>
 </head>
 
 <body>
@@ -34,15 +39,67 @@
 </nav>
 
 <main class="hero">
+<div class="floating-words">
 
-<h1>
-Search without being watched.
-</h1>
+    <span>Privacy</span>
+    <span>Search</span>
+    <span>AI</span>
+    <span>Weather</span>
+    <span>Atmos</span>
+    <span>Brave</span>
+    <span>Security</span>
+    <span>Fast</span>
+    <span>Open Source</span>
+    <span>Local</span>
+
+</div>
+
+<div class="hero-title-container">
+
+
+    <h1 id="heroText">
+
+        Search without being watched.
+
+    </h1>
+
+</div>
+</script>
+</div>
 
 <p>
 Private search with optional AI-powered answers.
 </p>
+<div
+    id="verificationCard"
+    class="verification-card">
 
+    <div class="verification-header">
+
+        🛡 Atmos Shield
+
+    </div>
+
+    <p>
+
+        Before accessing weather services,
+        please verify that you're human.
+
+    </p>
+
+    <div
+        class="cf-turnstile"
+        data-sitekey="0x4AAAAAAGYsnkbD5Havfz7h">
+
+    </div>
+
+    <small>
+
+        Protected by Cloudflare Turnstile
+
+    </small>
+
+</div>
 <form action="search.html">
 
 <div class="search-box">
@@ -157,14 +214,120 @@ Search
 </div>
 
 </div>
-
+<script src="tools.js"></script>
 </section>
+<div id="weatherModal" class="weather-overlay">
 
+    <div class="weather-modal">
+
+        <button
+            class="close-modal"
+            onclick="closeWeatherModal()">
+
+            ✕
+        </button>
+
+        <h2>
+            🌦 Atmos Web Weather
+        </h2>
+
+        <p>
+            Enter a city to get weather information.
+        </p>
+
+        <input
+            type="text"
+            id="weatherCity"
+            placeholder="Birmingham"
+        >
+        <div
+    class="cf-turnstile"
+    data-sitekey="0x4AAAAAAGYsnkbD5Havfz7h">
+</div>
+
+        <small>
+            Powered by <a class="overview-brand" href="index.html"><span>✦</span> atmos <em>web</em></a>
+            <style>.brand { color: var(--ink); font: 700 24px "Space Grotesk", sans-serif; text-decoration: none; letter-spacing: -.06em; }
+.brand small { color: var(--accent); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; vertical-align: top; }
+.brand-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 7px; border-radius: 10px; color: #17244e; background: var(--accent); font-size: 17px; }</style>
+        </small>
+
+ <button
+    type="button"
+    class="weather-search-btn"
+    onclick="submitWeather()">
+
+    Search
+
+</button>
+<div id="weatherModalResults"></div>
+    </div>
+
+</div>
 </main>
 
 <footer>
 Whister • Search without being watched.
 </footer>
+<script>
 
+const phrases = [
+
+    "Search without being watched.",
+
+    "Private search made simple.",
+
+    "Powered by Brave Search.",
+
+    "AI when you need it.",
+
+    "Built for a cleaner web.",
+
+    "Search the world privately."
+
+];
+
+let currentPhrase = 0;
+
+const heroText =
+document.getElementById(
+    "heroText"
+);
+
+if(heroText){
+
+    setInterval(()=>{
+
+        heroText.classList.add(
+            "fade-out"
+        );
+
+        setTimeout(()=>{
+
+            currentPhrase++;
+
+            if(
+                currentPhrase >=
+                phrases.length
+            ){
+
+                currentPhrase = 0;
+
+            }
+
+            heroText.textContent =
+            phrases[currentPhrase];
+
+            heroText.classList.remove(
+                "fade-out"
+            );
+
+        },300);
+
+    },4000);
+
+}
+
+</script>
 </body>
 </html>

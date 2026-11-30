@@ -48,7 +48,36 @@ applyTheme();
 SEARCH HISTORY
 ==================================
 */
+function typeWriter(
+    element,
+    text,
+    speed = 15
+){
 
+    let i = 0;
+
+    element.textContent = "";
+
+    function type(){
+
+        if(i < text.length){
+
+            element.textContent +=
+            text.charAt(i);
+
+            i++;
+
+            setTimeout(
+                type,
+                speed
+            );
+
+        }
+
+    }
+
+    type();
+}
 function saveRecentSearch(search){
 
     if(!search) return;
@@ -349,8 +378,249 @@ function showLoading(){
 OPENAI SUMMARY
 ==================================
 */
-
 async function generateSummary(query){
+
+    const searchLower =
+    query.toLowerCase().trim();
+
+   if (
+
+    searchLower === "download whister" ||
+    searchLower === "get whister" ||
+    searchLower === "install whister" ||
+    searchLower === "about whister" ||
+    searchLower === "whister" ||
+    searchLower === "what is whister" ||
+    searchLower === "whister search"
+
+){
+
+summaryDiv.innerHTML = `
+
+<div class="ai-response">
+
+    <div class="ai-header">
+        ✨ Whister Assistant
+    </div>
+
+    <div class="ai-message">
+
+        <h2>
+            About Whister
+        </h2>
+
+        <p id="aiTypingText"></p>
+
+        <div id="extraContent"></div>
+
+    </div>
+
+</div>
+
+`;
+
+    const textContainer =
+    document.getElementById(
+        "aiTypingText"
+    );
+
+   const introText =
+
+"After reviewing the available information, I found multiple Whister products including Whister Search and Whister Browser. Each product is designed for privacy-conscious users, but they serve different purposes. Whister Search focuses on providing web search results using Brave Search infrastructure, while Whister Browser offers a complete web browsing experience built around privacy, performance, and user control. Below is a comparison to help determine which product best fits your needs.";
+
+typeWriter(
+
+    document.getElementById(
+        "aiTypingText"
+    ),
+
+    introText,
+
+    15
+
+);
+
+const typingDelay =
+introText.length * 15;
+setTimeout(()=>{
+
+    const extraContent =
+    document.getElementById(
+        "extraContent"
+    );
+
+    extraContent.innerHTML = `
+
+        <div class="ai-product">
+
+            <div class="ai-subject">
+                🔎 Whister Search
+            </div>
+
+            <p>
+                Privacy-focused search powered by Brave Search.
+            </p>
+
+        </div>
+
+        <div class="ai-product">
+
+            <div class="ai-subject">
+                🌐 Whister Browser
+            </div>
+
+            <p>
+                Chromium-based web browser with privacy features.
+            </p>
+
+        </div>
+
+        <div class="ai-conclusion">
+
+            <h3>
+                Recommendation
+            </h3>
+
+            <p>
+                Choose Whister Search if you want a lightweight,
+                privacy-focused search experience that can even
+                be run locally.
+            </p>
+
+            <p>
+                Choose Whister Browser if you're looking for a
+                complete browsing experience with built-in
+                privacy features and deeper integration with
+                the Whister ecosystem.
+            </p>
+
+        </div>
+
+    `;
+
+    requestAnimationFrame(()=>{
+
+        document
+        .querySelectorAll(
+            ".ai-product, .ai-conclusion"
+        )
+        .forEach((element,index)=>{
+
+            setTimeout(()=>{
+
+                element.classList.add(
+                    "show"
+                );
+
+            }, index * 200);
+
+        });
+
+    });
+
+}, typingDelay + 500);
+
+return;
+
+}
+
+if(
+    searchLower === "atmos web" ||
+    searchLower === "weather by atmos" ||
+    searchLower === "atmos"
+){
+
+    summaryDiv.innerHTML = `
+
+    <div class="ai-response">
+
+        <div class="ai-header">
+
+            🌦 Atmos Assistant
+
+        </div>
+
+        <div class="ai-message">
+
+            <h2>
+
+                About Atmos Web
+
+            </h2>
+
+            <p id="aiTypingText"></p>
+
+            <div id="extraContent"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+   const introText = `
+
+Atmos Web is a modern weather platform designed to provide accurate forecasts, current weather information and powerful forecasting tools. Built for clarity and ease of use, Atmos Web helps users quickly access the weather information they need while maintaining a clean and accessible experience.
+
+`;
+
+typeWriter(
+    document.getElementById(
+        "aiTypingText"
+    ),
+    introText,
+    15
+);
+
+setTimeout(()=>{
+
+    document.getElementById(
+        "extraContent"
+    ).innerHTML = `
+
+        <div class="ai-section">
+
+            <h2 class="ai-big-heading">
+
+                Getting Started
+
+            </h2>
+
+            <ol>
+
+                <li>
+                    Visit https://atmos-web.com
+                </li>
+
+                <li>
+                    Enter your city or location
+                </li>
+
+                <li>
+                    View current conditions
+                </li>
+
+                <li>
+                    Explore the 5-day forecast
+                </li>
+
+                <li>
+                    Use Atmos Web tools and widgets
+                </li>
+
+            </ol>
+
+        </div>
+
+    `;
+
+},  introText.length * 15 + 500);
+
+
+    return;
+
+}
+    
 
     try{
 
@@ -359,9 +629,11 @@ async function generateSummary(query){
             "/api/ai.php",
             {
                 method:"POST",
+
                 headers:{
                     "Content-Type":"application/json"
                 },
+
                 body:JSON.stringify({
                     query
                 })
@@ -381,7 +653,6 @@ async function generateSummary(query){
 
                 <p>
                     AI unavailable.
-                    OpenAI API credit required.
                 </p>
 
             `;
@@ -423,8 +694,50 @@ async function generateSummary(query){
         `;
 
     }
+    if(
+    searchLower.startsWith(
+        "weather "
+    )
+){
+
+    const city =
+    query.substring(8);
+
+    summaryDiv.innerHTML = `
+
+        <div class="weather-loading">
+
+            🌦 Loading weather
+            for ${city}...
+
+        </div>
+
+    `;
+
+    loadWeather(
+        city
+    );
+
+    return;
 
 }
+async function loadWeather(city){
+
+    const response =
+    await fetch(
+
+        `https://whister-api.joshhowis2013.workers.dev/api/weather?city=${encodeURIComponent(city)}`
+
+    );
+
+    const data =
+    await response.json();
+
+    // render 5 day forecast
+
+}
+}
+
 /*
 ==================================
 BRAVE SEARCH
@@ -487,6 +800,30 @@ function renderResults(data){
     const results =
     data.web?.results || [];
 
+    console.log(
+        "FULL DATA:",
+        data
+    );
+
+    console.log(
+        "WEB:",
+        data.web
+    );
+
+    console.log(
+        "RESULTS:",
+        data.web?.results
+    );
+
+    console.log(
+        "IS ARRAY:",
+        Array.isArray(
+            data.web?.results
+        )
+    );
+
+    resultsDiv.innerHTML = "";
+
     const searchLower =
     query.toLowerCase();
 
@@ -496,7 +833,7 @@ function renderResults(data){
 
         const item =
         customAnswers[searchLower];
-
+       
         summaryDiv.innerHTML = `
 
             <div class="knowledge-card">
@@ -545,6 +882,64 @@ function renderResults(data){
         </div>
 
     `;
+if(
+    searchLower.includes(
+        "atmos web"
+    )
+){
+
+    resultsDiv.innerHTML += `
+
+        <div class="result official-result">
+
+            <div class="result-header">
+
+                <img
+                src="logo.png"
+                class="favicon">
+
+                <div>
+
+                    <div class="result-url">
+
+                        atmos-web.com
+
+                    </div>
+
+                    <a
+                    href="https://atmos-web.com"
+                    target="_blank"
+                    class="result-title">
+
+                        Atmos Web - Modern Weather Forecasting
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="result-description">
+
+                Atmos Web is a modern weather platform
+                providing forecasts, weather tools and
+                forecasting experiences integrated with
+                the Whister ecosystem.
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+    console.log("RESULTS VALUE:", results);
+console.log("RESULTS TYPE:", typeof results);
+console.log("IS ARRAY:", Array.isArray(results));
+
+if(Array.isArray(results)){
 
     results.forEach(result=>{
 
@@ -602,6 +997,15 @@ function renderResults(data){
         );
 
     });
+
+} else {
+
+    console.error(
+        "Results is not an array:",
+        results
+    );
+
+}
 
     if(data.query?.related_queries){
 
